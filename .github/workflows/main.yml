@@ -67,6 +67,11 @@ jobs:
           - os: windows-2022
             arch: x86_64
             name: windows
+          - os: windows-11-arm
+            arch: arm64
+            name: windows
+            msystem: clangarm64
+            msys-install: mingw-w64-clang-aarch64-cc mingw-w64-clang-aarch64-sqlite3 make
           - os: ubuntu-22.04
             arch: arm64-v8a
             name: android
@@ -98,7 +103,7 @@ jobs:
 
     defaults:
       run:
-        shell: ${{ matrix.container && 'sh' || 'bash' }}
+        shell: ${{ matrix.container && 'sh' || matrix.msystem && 'msys2 {0}' || 'bash' }}
 
     env:
       INTEGRATION_TEST_DATABASE_ID: ${{ secrets.INTEGRATION_TEST_DATABASE_ID }}
@@ -134,11 +139,11 @@ jobs:
       - uses: msys2/setup-msys2@v2.27.0
         if: matrix.name == 'windows'
         with:
-          msystem: mingw64
-          install: mingw-w64-x86_64-cc make
+          msystem: ${{ matrix.msystem || 'mingw64' }}
+          install: ${{ matrix.msys-install || 'mingw-w64-x86_64-cc make' }}
 
       - name: windows install dependencies
-        if: matrix.name == 'windows'
+        if: matrix.name == 'windows' && !matrix.msystem
         run: choco install sqlite -y && command -v sqlite3
 
       - name: macos install dependencies

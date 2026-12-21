@@ -110,7 +110,7 @@ CURL_CONFIG_ENV = LDFLAGS= CPPFLAGS= LIBS= CFLAGS=
 ifeq ($(PLATFORM),windows)
 	TARGET := $(DIST_DIR)/cloudsync.dll
 	LDFLAGS += -shared -lbcrypt -lcrypt32 -lsecur32 -lws2_32
-	T_LDFLAGS = -lws2_32 -lbcrypt
+	T_LDFLAGS = -lws2_32 -lbcrypt -lpthread
 	# Create .def file for Windows
 	DEF_FILE := $(BUILD_RELEASE)/cloudsync.def
 	CFLAGS += -DCURL_STATICLIB
