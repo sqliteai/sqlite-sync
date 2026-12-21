@@ -140,6 +140,7 @@ jobs:
         if: matrix.name == 'windows'
         with:
           msystem: ${{ matrix.msystem || 'mingw64' }}
+          update: true
           install: ${{ matrix.msys-install || 'mingw-w64-x86_64-cc make' }}
 
       - name: windows install dependencies
