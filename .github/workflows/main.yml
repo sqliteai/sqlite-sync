@@ -71,7 +71,7 @@ jobs:
             arch: arm64
             name: windows
             msystem: clangarm64
-            msys-install: mingw-w64-clang-aarch64-cc mingw-w64-clang-aarch64-sqlite3 make
+            msys-install: mingw-w64-clang-aarch64-cc mingw-w64-clang-aarch64-gcc-compat mingw-w64-clang-aarch64-sqlite3 make
           - os: ubuntu-22.04
             arch: arm64-v8a
             name: android
