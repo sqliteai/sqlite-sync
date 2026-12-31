@@ -19,6 +19,7 @@ describe('Platform Detection', () => {
       'linux-arm64-musl',
       'linux-x86_64',
       'linux-x86_64-musl',
+      'win32-arm64',
       'win32-x86_64',
     ];
 

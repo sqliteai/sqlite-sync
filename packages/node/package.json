@@ -59,6 +59,7 @@
     "@sqliteai/sqlite-sync-linux-arm64-musl": "1.0.0",
     "@sqliteai/sqlite-sync-linux-x86_64": "1.0.0",
     "@sqliteai/sqlite-sync-linux-x86_64-musl": "1.0.0",
+    "@sqliteai/sqlite-sync-win32-arm64": "1.0.0",
     "@sqliteai/sqlite-sync-win32-x86_64": "1.0.0"
   },
   "devDependencies": {

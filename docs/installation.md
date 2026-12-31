@@ -4,7 +4,7 @@ Download the appropriate pre-built binary for your platform from the official [R
 
 - Linux: x86_64 and arm64 (glibc and musl)
 - macOS: x86_64 and arm64
-- Windows: x86_64
+- Windows: x86_64 and arm64
 - Android
 - iOS
 

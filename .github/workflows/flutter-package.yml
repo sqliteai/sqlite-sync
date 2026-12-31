@@ -73,6 +73,7 @@ jobs:
           # Windows
           mkdir -p $FLUTTER_DIR/native_libraries/windows
           cp artifacts/cloudsync-windows-x86_64/cloudsync.dll $FLUTTER_DIR/native_libraries/windows/cloudsync_windows_x64.dll
+          cp artifacts/cloudsync-windows-arm64/cloudsync.dll $FLUTTER_DIR/native_libraries/windows/cloudsync_windows_arm64.dll
 
           # Update version
           sed -i "s/^version: .*/version: $VERSION/" $FLUTTER_DIR/pubspec.yaml

@@ -29,7 +29,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.container && matrix.container || '' }}
     name: ${{ matrix.name }}${{ matrix.arch && format('-{0}', matrix.arch) || '' }} build${{ matrix.arch != 'arm64-v8a' && matrix.arch != 'armeabi-v7a' && matrix.name != 'ios-sim' && matrix.name != 'ios' && matrix.name != 'mac-catalyst' && matrix.name != 'apple-xcframework' && matrix.name != 'android-aar' && ( matrix.name != 'macos' || matrix.arch != 'x86_64' ) && ' + test' || ''}}
-    timeout-minutes: 20
+    timeout-minutes: 30
     # Only this leg receives the shared chunked tenant. Lock it across branches,
     # and queue competing runs instead of canceling a pending PR's validation.
     concurrency:
@@ -67,6 +67,11 @@ jobs:
           - os: windows-2022
             arch: x86_64
             name: windows
+          - os: windows-11-arm
+            arch: arm64
+            name: windows
+            msystem: clangarm64
+            msys-install: mingw-w64-clang-aarch64-cc mingw-w64-clang-aarch64-gcc-compat mingw-w64-clang-aarch64-sqlite3 make
           - os: ubuntu-22.04
             arch: arm64-v8a
             name: android
@@ -98,7 +103,7 @@ jobs:
 
     defaults:
       run:
-        shell: ${{ matrix.container && 'sh' || 'bash' }}
+        shell: ${{ matrix.container && 'sh' || matrix.msystem && 'msys2 {0}' || 'bash' }}
 
     env:
       INTEGRATION_TEST_DATABASE_ID: ${{ secrets.INTEGRATION_TEST_DATABASE_ID }}
@@ -134,11 +139,12 @@ jobs:
       - uses: msys2/setup-msys2@v2.27.0
         if: matrix.name == 'windows'
         with:
-          msystem: mingw64
-          install: mingw-w64-x86_64-cc make
+          msystem: ${{ matrix.msystem || 'mingw64' }}
+          update: true
+          install: ${{ matrix.msys-install || 'mingw-w64-x86_64-cc make' }}
 
       - name: windows install dependencies
-        if: matrix.name == 'windows'
+        if: matrix.name == 'windows' && !matrix.msystem
         run: choco install sqlite -y && command -v sqlite3
 
       - name: macos install dependencies
@@ -587,8 +593,20 @@ jobs:
           # Generate platform packages
           echo "Generating platform packages..."
           node generate-platform-packages.js "${{ steps.tag.outputs.version }}" "../../artifacts" "./platform-packages"
-          echo "✓ Generated 7 platform packages"
+          echo "✓ Generated 8 platform packages"
           ls -la platform-packages/
+
+          # Trusted publishing can't create a package: the first version has to be published
+          # by hand. Leave out a platform that is not on npm yet instead of failing halfway.
+          for platform_dir in platform-packages/*/; do
+            package="@sqliteai/sqlite-sync-$(basename "$platform_dir")"
+            status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${package/\//%2F}")
+            if [ "$status" = "404" ]; then
+              echo "::warning::$package does not exist on npm yet, skipping it"
+              rm -rf "$platform_dir"
+              jq --arg package "$package" 'del(.optionalDependencies[$package])' package.json > package.tmp.json && mv package.tmp.json package.json
+            fi
+          done
 
           # Build main package
           echo "Building main package..."
@@ -617,9 +635,9 @@ jobs:
 
           echo ""
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-          echo "✅ Successfully published 8 packages to npm"
+          echo "✅ Successfully published to npm"
           echo "   Main: @sqliteai/sqlite-sync@${{ steps.tag.outputs.version }}"
-          echo "   Platform packages: 7"
+          echo "   Platform packages: $(ls platform-packages | wc -l)"
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
       - name: build and publish expo package
