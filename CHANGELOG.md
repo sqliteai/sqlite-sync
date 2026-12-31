@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- **Native Windows ARM64 build.** Releases now include `cloudsync.dll` for Windows arm64, and the Node and Flutter packages load it automatically.
+- **Native Windows ARM64 build.** Releases now include `cloudsync.dll` for Windows arm64, and the Flutter package loads it automatically. The Node package will use it once `@sqliteai/sqlite-sync-win32-arm64` is published on npm.
 
 ## [1.2.4] - 2026-11-24
 

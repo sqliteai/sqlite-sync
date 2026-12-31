@@ -596,6 +596,18 @@ jobs:
           echo "✓ Generated 8 platform packages"
           ls -la platform-packages/
 
+          # Trusted publishing can't create a package: the first version has to be published
+          # by hand. Leave out a platform that is not on npm yet instead of failing halfway.
+          for platform_dir in platform-packages/*/; do
+            package="@sqliteai/sqlite-sync-$(basename "$platform_dir")"
+            status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${package/\//%2F}")
+            if [ "$status" = "404" ]; then
+              echo "::warning::$package does not exist on npm yet, skipping it"
+              rm -rf "$platform_dir"
+              jq --arg package "$package" 'del(.optionalDependencies[$package])' package.json > package.tmp.json && mv package.tmp.json package.json
+            fi
+          done
+
           # Build main package
           echo "Building main package..."
           npm install
@@ -623,9 +635,9 @@ jobs:
 
           echo ""
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-          echo "✅ Successfully published 9 packages to npm"
+          echo "✅ Successfully published to npm"
           echo "   Main: @sqliteai/sqlite-sync@${{ steps.tag.outputs.version }}"
-          echo "   Platform packages: 8"
+          echo "   Platform packages: $(ls platform-packages | wc -l)"
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
       - name: build and publish expo package
