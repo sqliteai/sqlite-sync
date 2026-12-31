@@ -135,7 +135,7 @@ Download the appropriate pre-built binary for your platform from the official [R
 
 - Linux: x86 and ARM
 - macOS: x86 and ARM
-- Windows: x86
+- Windows: x86 and ARM
 - Android
 - iOS
 

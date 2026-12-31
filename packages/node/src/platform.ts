@@ -12,6 +12,7 @@ export type Platform =
   | 'linux-arm64-musl'
   | 'linux-x86_64'
   | 'linux-x86_64-musl'
+  | 'win32-arm64'
   | 'win32-x86_64';
 
 /**
@@ -114,13 +115,14 @@ export function getCurrentPlatform(): Platform {
 
   // Windows
   if (platformName === 'win32') {
+    if (archName === 'arm64') return 'win32-arm64';
     if (archName === 'x64') return 'win32-x86_64';
   }
 
   // Unsupported platform
   throw new Error(
     `Unsupported platform: ${platformName}-${archName}. ` +
-    `Supported platforms: darwin-arm64, darwin-x86_64, linux-arm64, linux-x86_64, win32-x86_64 ` +
+    `Supported platforms: darwin-arm64, darwin-x86_64, linux-arm64, linux-x86_64, win32-arm64, win32-x86_64 ` +
     `(with glibc or musl support for Linux)`
   );
 }

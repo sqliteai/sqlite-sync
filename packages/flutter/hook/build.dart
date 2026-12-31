@@ -134,6 +134,7 @@ String? _resolveBinaryPath(OS os, Architecture arch, CodeConfig config) {
   if (os == OS.windows) {
     return switch (arch) {
       Architecture.x64 => 'windows/cloudsync_windows_x64.dll',
+      Architecture.arm64 => 'windows/cloudsync_windows_arm64.dll',
       _ => null,
     };
   }

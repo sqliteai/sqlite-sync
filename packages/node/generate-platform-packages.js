@@ -67,6 +67,14 @@ const PLATFORMS = [
     artifactFolder: 'cloudsync-linux-musl-x86_64',
   },
   {
+    name: 'win32-arm64',
+    os: ['win32'],
+    cpu: ['arm64'],
+    description: 'SQLite Sync extension for Windows ARM64',
+    binaryName: 'cloudsync.dll',
+    artifactFolder: 'cloudsync-windows-arm64',
+  },
+  {
     name: 'win32-x86_64',
     os: ['win32'],
     cpu: ['x64', 'ia32'],

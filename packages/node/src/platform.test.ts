@@ -25,6 +25,11 @@ describe('native binary architecture selection', () => {
     vi.mocked(arch).mockReturnValue('x64');
     expect(getPlatformPackageName()).toBe(`@sqliteai/sqlite-sync-${os}-x86_64`);
   });
+  it('supports Windows arm64', () => {
+    vi.mocked(platform).mockReturnValue('win32');
+    vi.mocked(arch).mockReturnValue('arm64');
+    expect(getPlatformPackageName()).toBe('@sqliteai/sqlite-sync-win32-arm64');
+  });
   it('keeps Linux arm64 musl support', () => {
     vi.mocked(platform).mockReturnValue('linux');
     vi.mocked(arch).mockReturnValue('arm64');

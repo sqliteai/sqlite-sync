@@ -59,7 +59,7 @@ NativeDatabase.createInBackground(
 | iOS      | arm64 (device + simulator) |
 | macOS    | arm64, x64 |
 | Linux    | arm64, x64 |
-| Windows  | x64 |
+| Windows  | arm64, x64 |
 
 ## API
 

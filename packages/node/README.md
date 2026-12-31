@@ -44,6 +44,7 @@ The package automatically downloads the correct native extension for your platfo
 | Linux | ARM64 (musl/Alpine) | `@sqliteai/sqlite-sync-linux-arm64-musl` |
 | Linux | x86_64 (glibc) | `@sqliteai/sqlite-sync-linux-x86_64` |
 | Linux | x86_64 (musl/Alpine) | `@sqliteai/sqlite-sync-linux-x86_64-musl` |
+| Windows | ARM64 | `@sqliteai/sqlite-sync-win32-arm64` |
 | Windows | x86_64 | `@sqliteai/sqlite-sync-win32-x86_64` |
 
 ## sqlite-sync API
@@ -116,6 +117,7 @@ Returns the current platform identifier.
 - `'linux-arm64-musl'` - Linux ARM64 (musl)
 - `'linux-x86_64'` - Linux x86_64 (glibc)
 - `'linux-x86_64-musl'` - Linux x86_64 (musl)
+- `'win32-arm64'` - Windows ARM64
 - `'win32-x86_64'` - Windows x86_64
 
 **Throws:** `Error` - If the platform is unsupported
