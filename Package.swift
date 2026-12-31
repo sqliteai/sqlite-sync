@@ -14,8 +14,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "CloudSyncBinary",
-            url: "https://github.com/sqliteai/sqlite-sync/releases/download/1.2.4/cloudsync-apple-xcframework-1.2.4.zip",
-            checksum: "beb5abd26ef4e618ca5e81e7aa2e8611e0a45c8807a8f4a4a012f37d814990b2"
+            url: "https://github.com/sqliteai/sqlite-sync/releases/download/1.2.5/cloudsync-apple-xcframework-1.2.5.zip",
+            checksum: "a786cf9070f9eb7cda105827453a2922476b9908c81783c6377424e8b1118f0f"
         ),
         .target(
             name: "CloudSync",
